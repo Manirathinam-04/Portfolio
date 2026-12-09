@@ -35,8 +35,8 @@ export default function PullCord() {
     else if (vw >= 640){ offset = 5.9 * rem; L = Math.min(220, Math.max(160, vh * .2)); EXT_MAX = 62; thick = 3.4; knobS = 1.2; }
     else { offset = 5.7 * rem; L = 70; EXT_MAX = 54; thick = 3.1; knobS = 1.1; }
     HIDDEN = EXT_MAX + 18;
-    W = vw;
-    H = Math.round(Math.max(L + EXT_MAX + 170, vh * .8));
+    W = Math.min(vw, 340);
+    H = Math.round(L + EXT_MAX + 170);
     wrap.style.height = H + 'px';
     dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -109,7 +109,7 @@ export default function PullCord() {
     // keep the knob inside the drawing area
     for (let i = 1; i <= N; i++){
       const p = pts[i];
-      if (p.x < 14){ p.x = 14; } else if (p.x > W - 4){ p.x = W - 4; }
+      if (p.x < 14){ p.x = 14; } else if (p.x > W - 14){ p.x = W - 14; }
       if (p.y > H - 46){ p.y = H - 46; }
     }
   }
@@ -134,7 +134,7 @@ export default function PullCord() {
     const prevExt = ext;
     ext += (targetExt - ext) * .55;
     extV = (ext - prevExt) * 60;
-    target = { x: Math.max(14, Math.min(W - 4, tx)), y: Math.min(H - 46, ty) };
+    target = { x: Math.max(14, Math.min(W - 14, tx)), y: Math.min(H - 46, ty) };
   }
 
   /* ----- input ----- */
