@@ -9,18 +9,19 @@
 
 export const portfolioData = {
   profile: {
-    name: "Manirathinam R",
+    name: "Manirathinam",
     shortName: "Manirathinam",
     monogram: "MR",
-    title: "Flutter Developer | Mobile Application Developer",
-    primaryRole: "Flutter Developer",
+    title: "Flutter + Python Developer",
+    primaryRole: "Flutter + Python Developer",
     currentFocus: "Cross-platform mobile application development with Flutter & Dart",
     availability: "Open to Opportunities",
     isAvailable: true,
     
+    intro: "Hi, I'm Manirathinam. I build mobile applications and intelligent digital solutions using Flutter and Python.",
     // Quick summary for hero and intro
     heroTagline:
-      "Crafting high-performance, responsive mobile applications with Flutter, clean architecture, and seamless RESTful API integration.",
+      "Passionate about building beautiful mobile experiences, scalable application interfaces, and practical software solutions that solve real-world problems.",
     
     // Professional Summary from Resume
     professionalSummary:
@@ -111,13 +112,23 @@ export const portfolioData = {
       ],
     },
     {
+      category: "Python Development",
+      description: "Python applications, data apps with Streamlit, and local persistence with SQLite",
+      skills: [
+        { name: "Python", level: "Core", icon: "FileCode" },
+        { name: "Streamlit", level: "Core", icon: "Layout" },
+        { name: "SQLite", level: "Core", icon: "Database" },
+        { name: "Tesseract OCR", level: "Familiar", icon: "FileCode" },
+      ],
+    },
+    {
       category: "Version Control & Tools",
       description: "Collaborative development, IDE tooling, and secondary languages",
       skills: [
         { name: "Git", level: "Proficient", icon: "GitBranch" },
         { name: "GitHub", level: "Proficient", icon: "Github" },
         { name: "VS Code", level: "Proficient", icon: "Terminal" },
-        { name: "Python", level: "Familiar", icon: "FileCode" },
+        { name: "UI/UX Design", level: "Familiar", icon: "Layout" },
         { name: "HTML & CSS", level: "Familiar", icon: "Globe" },
       ],
     },
@@ -193,6 +204,40 @@ export const portfolioData = {
     },
   ],
 
+  // Extra project — fill in githubUrl / liveDemoUrl / screenshots when available (left empty on purpose).
+  extraProjects: [
+    {
+      id: "expense-audit-agents",
+      title: "Intelligent Employee Expense Reimbursement Audit System",
+      badge: "Python · Multi-agent",
+      category: "Python Development",
+      technologies: ["Python", "Streamlit", "SQLite", "Tesseract OCR", "Multi-agent architecture"],
+      summary:
+        "A Python application that audits employee expense reimbursements using a multi-agent architecture, with a Streamlit interface, SQLite storage and Tesseract OCR for reading receipts.",
+      highlights: [
+        "Multi-agent architecture for auditing reimbursement claims.",
+        "Tesseract OCR to read receipt content.",
+        "SQLite for storing claims and results.",
+        "Streamlit interface for submitting and reviewing claims.",
+      ],
+      githubUrl: "",
+      liveDemoUrl: "",
+      screenshots: [],
+      mockupType: null,
+    },
+  ],
+
+  // Editable ability-card values (0–100). Placeholders — set your own.
+  abilities: [
+    { label: "Flutter", value: 90 },
+    { label: "Dart", value: 88 },
+    { label: "Python", value: 75 },
+    { label: "Firebase", value: 70 },
+    { label: "REST API", value: 85 },
+    { label: "Git & GitHub", value: 80 },
+    { label: "UI/UX Design", value: 70 },
+  ],
+
   // Professional Internships from Resume
   experience: [
     {
@@ -205,7 +250,6 @@ export const portfolioData = {
       summary:
         "Developed cross-platform mobile application features using Flutter and Dart, building responsive interfaces with reusable widgets, structured layouts, navigation, and UI state handling.",
       achievements: [
-        "Developed cross-platform mobile application features using Flutter and Dart, building responsive interfaces with reusable widgets, structured layouts, navigation, and UI state handling.",
         "Converted Figma designs into responsive Flutter screens and reusable UI components while maintaining visual consistency and mobile-friendly layouts.",
         "Integrated RESTful APIs using JSON and HTTP methods, handling requests, responses, validation, loading states, success states, and API error scenarios.",
         "Implemented authentication and account-related application flows including login, registration, password reset, OTP-related interactions, and form validation.",
