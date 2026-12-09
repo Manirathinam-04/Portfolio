@@ -1,16 +1,27 @@
-# React + Vite
+# Manirathinam R — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite portfolio, Flutter / Material-3 inspired design. Live at https://manirathinam.me (GitHub Pages).
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Content lives in `src/data/portfolioData.js`.
 
-## React Compiler
+## Contact form (EmailJS)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The form sends mail through [EmailJS](https://www.emailjs.com) — no backend needed.
 
-## Expanding the ESLint configuration
+1. Create an EmailJS account → **Email Services → Add service** (Gmail) → copy the **Service ID**.
+2. **Email Templates → Create**. Set *To email* to your inbox, *Reply-To* to `{{from_email}}`, and use the variables
+   `{{from_name}}`, `{{from_email}}`, `{{subject}}`, `{{message}}`. Copy the **Template ID**.
+3. **Account → General** → copy the **Public Key**.
+4. Local dev: copy `.env.example` to `.env.local` and fill the three values.
+5. Production: GitHub repo → **Settings → Secrets and variables → Actions → Variables** → add
+   `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`, then re-run the deploy workflow.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Until the keys are set, the form falls back to opening the visitor's mail app (`mailto:`).
+Spam protection: hidden honeypot field + 30-second send cooldown. In EmailJS, also restrict
+allowed origins to `manirathinam.me`.

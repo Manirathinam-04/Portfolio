@@ -39,18 +39,3 @@ export function LinkedinIcon({ size = 20, className = '', color = 'currentColor'
     </svg>
   );
 }
-
-export function FlutterIcon({ size = 20, className = '', ...props }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      {...props}
-    >
-      <path d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zM6.002 15.698L2.3 12 14.314 0h7.37zM14.314 24H21.7L14.3 16.6l-3.7 3.7L14.314 24zM8.9 14.8l3.7-3.7 3.7 3.7-3.7 3.7-3.7-3.7z" />
-    </svg>
-  );
-}
