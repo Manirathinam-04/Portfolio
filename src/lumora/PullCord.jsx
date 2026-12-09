@@ -35,8 +35,8 @@ export default function PullCord() {
     else if (vw >= 640){ offset = 5.9 * rem; L = Math.min(220, Math.max(160, vh * .2)); EXT_MAX = 62; thick = 3.4; knobS = 1.2; }
     else { offset = 5.7 * rem; L = 70; EXT_MAX = 54; thick = 3.1; knobS = 1.1; }
     HIDDEN = EXT_MAX + 18;
-    W = Math.min(vw, 340);
-    H = Math.round(L + EXT_MAX + 170);
+    W = vw;
+    H = Math.round(Math.max(L + EXT_MAX + 170, vh * .8));
     wrap.style.height = H + 'px';
     dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -62,8 +62,10 @@ export default function PullCord() {
   }
 
   /* ----- physics ----- */
+  let stretch = 1;                       // the rope gives a little when pulled sideways, then springs back
   function step(dt){
     if (!dropped) return;
+    if (grab < 0 && stretch > 1) stretch = Math.max(1, stretch - (stretch - 1) * Math.min(1, dt * 2.4) - dt * .15);
     t += dt;
     // switch spring (anchor travel) — free when nobody is pulling
     if (grab < 0){
@@ -99,7 +101,7 @@ export default function PullCord() {
         const sw = w1 + w2; if (!sw) continue;
         const dx = p2.x - p1.x, dy = p2.y - p1.y;
         const d = Math.hypot(dx, dy) || 1e-6;
-        const diff = (d - seg) / d / sw;
+        const diff = (d - seg * stretch) / d / sw;
         p1.x += dx * diff * w1; p1.y += dy * diff * w1;
         p2.x -= dx * diff * w2; p2.y -= dy * diff * w2;
       }
@@ -107,7 +109,7 @@ export default function PullCord() {
     // keep the knob inside the drawing area
     for (let i = 1; i <= N; i++){
       const p = pts[i];
-      if (p.x < 14){ p.x = 14; } else if (p.x > W - 14){ p.x = W - 14; }
+      if (p.x < 14){ p.x = 14; } else if (p.x > W - 4){ p.x = W - 4; }
       if (p.y > H - 46){ p.y = H - 46; }
     }
   }
@@ -123,14 +125,16 @@ export default function PullCord() {
     if (need > EXT_MAX){                              // past the end stop: heavy rubbery resistance
       const over = need - EXT_MAX;
       const allowed = reach + EXT_MAX + over * .14 / (1 + over / 160);
-      tx = bx + dx / d * allowed; ty = by + dy / d * allowed;
+      const free = allowed + (d - allowed) * .9;      // the rope gives in every direction, then springs back
+      tx = bx + dx / d * free; ty = by + dy / d * free;
       need = EXT_MAX;
-    }
+      stretch = Math.max(1, free / (reach + EXT_MAX * .3));
+    } else stretch = 1;
     const targetExt = Math.max(0, need);
     const prevExt = ext;
     ext += (targetExt - ext) * .55;
     extV = (ext - prevExt) * 60;
-    target = { x: Math.max(14, Math.min(W - 14, tx)), y: Math.min(H - 46, ty) };
+    target = { x: Math.max(14, Math.min(W - 4, tx)), y: Math.min(H - 46, ty) };
   }
 
   /* ----- input ----- */
