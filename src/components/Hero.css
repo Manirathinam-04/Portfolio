@@ -5,7 +5,7 @@
 
 .hero-scroll-track {
   position: relative;
-  min-height: 200vh;
+  min-height: 150vh;
   background-color: var(--bg-primary);
   overflow-x: clip;
 }
@@ -494,9 +494,10 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   pointer-events: none;
   z-index: 20;
   transition: opacity 0.3s ease;

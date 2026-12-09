@@ -25,7 +25,7 @@
 
   --text-primary: #F5F7F2;
   --text-secondary: #A3AAA0;
-  --text-muted: #6E766B;
+  --text-muted: #8A9286;
 
   --border-subtle: #1c241c;
   --border-default: rgba(255, 255, 255, 0.08);
@@ -417,3 +417,62 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   MOTION
+   ========================================================================== */
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), #38bdf8);
+  box-shadow: 0 0 12px var(--accent-glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* Cursor-follow spotlight on cards */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(206, 255, 0, 0.09),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+.card:hover::after {
+  opacity: 1;
+}
+
+/* Hero entrance: staggered cascade instead of everything at once */
+.hero-content > .animate-fade-in-up {
+  opacity: 0;
+}
+.hero-content > .animate-fade-in-up:nth-child(1) { animation-delay: 0.05s; }
+.hero-content > .animate-fade-in-up:nth-child(2) { animation-delay: 0.18s; }
+.hero-content > .animate-fade-in-up:nth-child(3) { animation-delay: 0.32s; }
+.hero-content > .animate-fade-in-up:nth-child(4) { animation-delay: 0.46s; }
+.hero-content > .animate-fade-in-up:nth-child(5) { animation-delay: 0.60s; }
+.hero-content > .animate-fade-in-up:nth-child(6) { animation-delay: 0.74s; }
+
+/* Buttons: tactile press + arrow nudge */
+.btn {
+  transition: transform var(--transition-fast), box-shadow var(--transition-normal),
+    background-color var(--transition-fast), border-color var(--transition-fast);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.97); }
+.btn svg { transition: transform var(--transition-fast); }
+.btn:hover svg { transform: translate(2px, -1px); }

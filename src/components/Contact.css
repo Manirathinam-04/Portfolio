@@ -166,6 +166,8 @@
 
 /* Right Form */
 .contact-form-container {
+  position: sticky;
+  top: 96px;
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -244,7 +246,7 @@
 }
 
 .form-input::placeholder {
-  color: #4a5449;
+  color: #6c756a;
 }
 
 .form-textarea {
@@ -288,6 +290,9 @@
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .contact-form-container {
+    position: static;
   }
 }
 
