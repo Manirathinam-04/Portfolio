@@ -43,12 +43,12 @@ export default function Hero() {
 
     // Desktop animation
     mm.add('(min-width: 1025px) and (prefers-reduced-motion: no-preference)', () => {
-      const initialShiftX = Math.min(540, Math.max(340, window.innerWidth * 0.40));
+      const initialShiftX = Math.min(150, Math.max(90, window.innerWidth * 0.10));
 
       gsap.set(visualEl, {
         x: initialShiftX,
-        opacity: 0.35,
-        scale: 0.93,
+        opacity: 0.6,
+        scale: 0.95,
         rotationY: -6,
         transformPerspective: 1000
       });
@@ -119,10 +119,6 @@ export default function Hero() {
                 />
                 <span className="hero-avatar-dot" title="Available for opportunities"></span>
               </div>
-              <div className="hero-avatar-meta">
-                <span className="hero-avatar-name">{profile.shortName}</span>
-                <span className="hero-avatar-title">{profile.primaryRole}</span>
-              </div>
               <div className="status-pill hero-status">
                 <span className="pulse-indicator">
                   <span className="ping"></span>
@@ -151,7 +147,7 @@ export default function Hero() {
 
             {/* Supporting Text */}
             <p className="hero-description animate-fade-in-up">
-              {profile.heroTagline} Specializing in <strong>Flutter</strong> and <strong>Dart</strong> to bridge elegant, responsive UI designs with scalable REST APIs and Firebase backend integration.
+              {profile.heroTagline}
             </p>
 
             {/* CTAs */}
@@ -314,7 +310,7 @@ export default function Hero() {
         {/* Scroll Indicator Prompt */}
         <div className="hero-scroll-prompt" ref={promptRef}>
           <ChevronDown size={18} className="prompt-arrow" />
-          <span>Scroll to reveal showcase</span>
+          <span>Scroll to explore</span>
         </div>
 
       </div>

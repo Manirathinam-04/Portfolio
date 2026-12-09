@@ -9,10 +9,14 @@ import Education from './components/Education';
 import ResumeSection from './components/ResumeSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import useScrollAnimations from './hooks/useScrollAnimations';
 
 export default function App() {
+  useScrollAnimations();
+
   return (
     <div className="portfolio-app">
+      <div className="scroll-progress" aria-hidden="true" />
       {/* Sticky Navigation Bar */}
       <Navbar />
 
